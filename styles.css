@@ -1,0 +1,722 @@
+/* =========================================================
+   Andrea — Arte Natural
+   Landing minimalista, orgánica, tonos crema / nude / terracota
+   ========================================================= */
+
+:root {
+    --cream-100: #fbf5ec;
+    --cream-200: #f5ead8;
+    --cream-300: #ecdcc3;
+    --nude-200:  #e6cdb1;
+    --nude-300:  #d9b694;
+    --terracotta-500: #c28062;
+    --terracotta-600: #a86346;
+    --terracotta-700: #844a33;
+    --ink-700: #5a4232;
+    --ink-800: #3b2a1e;
+    --ink-900: #241810;
+
+    --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    --font-script: "Parisienne", "Great Vibes", cursive;
+
+    --maxw: 1200px;
+    --radius: 14px;
+    --shadow-soft: 0 10px 40px -20px rgba(132, 74, 51, 0.35);
+    --shadow-card: 0 18px 50px -28px rgba(59, 42, 30, 0.35);
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--ink-800);
+    background-color: var(--cream-100);
+    /* Subtle handmade paper texture, pure CSS */
+    background-image:
+        radial-gradient(circle at 12% 18%, rgba(194, 128, 98, 0.06), transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(217, 182, 148, 0.10), transparent 50%),
+        radial-gradient(circle at 30% 82%, rgba(132, 74, 51, 0.05), transparent 60%),
+        repeating-linear-gradient(
+            125deg,
+            rgba(132, 74, 51, 0.020) 0 2px,
+            transparent 2px 7px
+        ),
+        repeating-linear-gradient(
+            55deg,
+            rgba(132, 74, 51, 0.015) 0 2px,
+            transparent 2px 9px
+        );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+
+a {
+    color: var(--terracotta-700);
+    text-decoration: none;
+    transition: color .3s var(--ease-out);
+}
+a:hover { color: var(--terracotta-500); }
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    color: var(--ink-900);
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    margin: 0;
+}
+
+h2 {
+    font-size: clamp(2rem, 3.4vw, 2.9rem);
+    font-weight: 500;
+}
+h3 {
+    font-size: 1.45rem;
+    font-weight: 500;
+}
+
+.script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    color: var(--terracotta-600);
+    letter-spacing: 0.02em;
+}
+
+.eyebrow {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.95rem;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+    color: var(--terracotta-600);
+    margin: 0 0 1rem;
+}
+
+/* Shared SVG motif color */
+.divider,
+.hero-sprig,
+.corner,
+.svc-icon,
+.bigsprig { color: var(--terracotta-500); }
+
+.divider {
+    width: 220px;
+    height: 24px;
+    display: block;
+    margin: 1rem auto 1.4rem;
+    opacity: 0.8;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.9rem 1.8rem;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+        transform .35s var(--ease-out),
+        background .35s var(--ease-out),
+        color .35s var(--ease-out),
+        border-color .35s var(--ease-out),
+        box-shadow .35s var(--ease-out);
+    text-decoration: none;
+}
+.btn-primary {
+    background: var(--terracotta-600);
+    color: var(--cream-100);
+    box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover {
+    background: var(--terracotta-700);
+    color: var(--cream-100);
+    transform: translateY(-2px);
+}
+.btn-ghost {
+    background: transparent;
+    color: var(--terracotta-700);
+    border-color: var(--terracotta-500);
+}
+.btn-ghost:hover {
+    background: var(--terracotta-500);
+    color: var(--cream-100);
+    transform: translateY(-2px);
+}
+.btn-whatsapp {
+    background: transparent;
+    color: var(--ink-800);
+    border-color: var(--nude-300);
+    font-size: 0.9rem;
+    padding: 0.7rem 1.4rem;
+    letter-spacing: 0.16em;
+}
+.btn-whatsapp:hover {
+    background: var(--ink-800);
+    color: var(--cream-100);
+    border-color: var(--ink-800);
+}
+
+/* ---------- Nav ---------- */
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem clamp(1rem, 4vw, 3rem);
+    background: rgba(251, 245, 236, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(132, 74, 51, 0.08);
+}
+.brand-mark img {
+    height: 54px;
+    width: auto;
+    /* The PNG has some transparent padding, bump slightly then optically trim */
+    margin: -6px -8px;
+}
+.site-nav nav {
+    display: flex;
+    gap: clamp(0.8rem, 2.5vw, 2rem);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: lowercase;
+    font-style: italic;
+}
+.site-nav nav a {
+    color: var(--ink-700);
+    position: relative;
+}
+.site-nav nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: var(--terracotta-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s var(--ease-out);
+}
+.site-nav nav a:hover::after { transform: scaleX(1); }
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    min-height: calc(100vh - 70px);
+    display: grid;
+    place-items: center;
+    padding: 5rem 1.5rem 3rem;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero::before {
+    /* soft radial glow behind the title */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255, 246, 231, 0.9), transparent 60%);
+    z-index: -1;
+}
+
+.hero-inner {
+    text-align: center;
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo-type {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    margin: 0.5rem 0 0;
+}
+.logo-type .script {
+    font-size: clamp(4.5rem, 11vw, 8.5rem);
+    line-height: 1;
+}
+.logo-type .subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1rem, 1.8vw, 1.4rem);
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--ink-800);
+    margin-top: -0.4rem;
+}
+
+.hero-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Negative margins compensate the transparent padding baked into the PNG,
+       so the logo sits visually centered without a huge empty box. */
+    margin: -1.5rem auto -1.2rem;
+    max-width: 640px;
+}
+.hero-logo img {
+    width: clamp(300px, 52vw, 620px);
+    height: auto;
+    filter: drop-shadow(0 10px 22px rgba(132, 74, 51, 0.10));
+}
+
+.hero-tagline {
+    font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+    font-style: italic;
+    color: var(--ink-700);
+    max-width: 32ch;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Decorative sprigs in hero corners */
+.hero-sprig {
+    position: absolute;
+    width: clamp(140px, 22vw, 320px);
+    height: clamp(180px, 28vw, 420px);
+    opacity: 0.55;
+    z-index: 1;
+    pointer-events: none;
+    animation: gentleSway 9s ease-in-out infinite alternate;
+}
+.hero-sprig-left {
+    top: -10px;
+    left: -40px;
+    transform: rotate(-14deg);
+}
+.hero-sprig-right {
+    bottom: -30px;
+    right: -50px;
+    transform: rotate(168deg);
+    animation-delay: -4s;
+}
+
+@keyframes gentleSway {
+    from { transform: rotate(var(--rot, -14deg)) translateY(0); }
+    to   { transform: rotate(calc(var(--rot, -14deg) + 3deg)) translateY(-6px); }
+}
+.hero-sprig-left  { --rot: -14deg; }
+.hero-sprig-right { --rot: 168deg; }
+
+/* Falling petals container */
+.petals {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+.petal {
+    position: absolute;
+    top: -40px;
+    width: 18px;
+    height: 18px;
+    color: var(--terracotta-500);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+.petal.p-leaf   { color: var(--nude-300); }
+.petal.p-gold   { color: #c69c6d; }
+.petal.p-rose   { color: #b8745f; }
+
+@keyframes fall {
+    0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% {
+        transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(var(--spin, 360deg));
+        opacity: 0;
+    }
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 48px;
+    background: rgba(132, 74, 51, 0.25);
+    z-index: 2;
+}
+.hero-scroll span {
+    position: absolute;
+    top: 0;
+    left: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--terracotta-500);
+    animation: scrollDot 2.4s ease-in-out infinite;
+}
+@keyframes scrollDot {
+    0%   { top: 0;   opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+}
+
+/* ---------- Generic section ---------- */
+.section {
+    padding: clamp(4rem, 9vw, 7.5rem) clamp(1.25rem, 5vw, 3rem);
+    max-width: var(--maxw);
+    margin: 0 auto;
+    position: relative;
+}
+.section-head {
+    text-align: center;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.section-lead {
+    max-width: 52ch;
+    margin: 1rem auto 0;
+    font-style: italic;
+    color: var(--ink-700);
+}
+
+/* ---------- Catálogo ---------- */
+.grid.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(1.2rem, 2.5vw, 2rem);
+}
+
+.product {
+    background: rgba(255, 250, 241, 0.75);
+    border: 1px solid rgba(132, 74, 51, 0.10);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+}
+.product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 28px 70px -36px rgba(59, 42, 30, 0.45);
+}
+
+.product-media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--cream-200);
+}
+.product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--ease-out), filter 1.2s var(--ease-out);
+    filter: saturate(0.92);
+}
+.product:hover .product-media img {
+    transform: scale(1.05);
+    filter: saturate(1);
+}
+
+.product-media-empty {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(140deg, var(--cream-200), var(--cream-300));
+}
+.product-media-empty .bigsprig {
+    width: 50%;
+    height: 70%;
+    opacity: 0.7;
+}
+
+.product-body {
+    padding: 1.6rem 1.4rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+}
+.product-body h3 { color: var(--terracotta-700); }
+.product-body p {
+    font-size: 0.98rem;
+    color: var(--ink-700);
+    margin: 0;
+    flex: 1;
+}
+.product-body .btn-whatsapp {
+    align-self: flex-start;
+    margin-top: 0.3rem;
+}
+
+/* ---------- Servicios ---------- */
+.servicios { text-align: center; }
+
+.services-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: clamp(1.2rem, 3vw, 2.5rem);
+}
+.services-list li {
+    padding: 1.5rem 1rem;
+    position: relative;
+}
+.services-list li + li::before {
+    /* vertical hairline divider between items on wide screens */
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 1px;
+    background: rgba(132, 74, 51, 0.15);
+}
+@media (max-width: 640px) {
+    .services-list li + li::before { display: none; }
+}
+.svc-icon {
+    width: 48px;
+    height: 60px;
+    margin: 0 auto 0.8rem;
+    display: block;
+    opacity: 0.85;
+}
+.services-list h3 {
+    color: var(--terracotta-700);
+    margin-bottom: 0.4rem;
+}
+.services-list p {
+    font-size: 0.95rem;
+    color: var(--ink-700);
+    margin: 0;
+    max-width: 28ch;
+    margin-inline: auto;
+}
+
+/* ---------- Alianzas ---------- */
+.alianzas { padding-top: 2rem; }
+.alianzas-card {
+    position: relative;
+    background: linear-gradient(145deg, var(--cream-200) 0%, var(--nude-200) 100%);
+    border: 1px solid rgba(132, 74, 51, 0.15);
+    border-radius: var(--radius);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 6vw, 5rem);
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+.alianzas-card h2 { color: var(--terracotta-700); }
+.alianzas-text {
+    max-width: 56ch;
+    margin: 1.2rem auto 2rem;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-700);
+    line-height: 1.7;
+}
+.corner {
+    position: absolute;
+    width: 140px;
+    height: 180px;
+    opacity: 0.35;
+    pointer-events: none;
+}
+.corner-tl {
+    top: -10px; left: -10px;
+    transform: rotate(-20deg);
+}
+.corner-br {
+    bottom: -10px; right: -10px;
+    transform: rotate(160deg);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    margin-top: 3rem;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 3rem) 2rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(236, 220, 195, 0.5) 40%, rgba(217, 182, 148, 0.25) 100%);
+    border-top: 1px solid rgba(132, 74, 51, 0.12);
+    text-align: center;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    max-width: var(--maxw);
+    margin: 0 auto 2rem;
+    text-align: left;
+}
+.footer-brand img {
+    height: 110px;
+    width: auto;
+    margin: -14px -14px 0;
+}
+.footer-brand p {
+    font-style: italic;
+    color: var(--ink-700);
+    margin: 0;
+}
+.footer-col h4 {
+    font-weight: 500;
+    color: var(--terracotta-700);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+.footer-col p {
+    margin: 0.25rem 0;
+    font-size: 1rem;
+    color: var(--ink-700);
+}
+.signature {
+    margin: 2rem auto 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.signature .script {
+    font-size: 3rem;
+    line-height: 1;
+}
+.signature .sig-sub {
+    font-style: italic;
+    letter-spacing: 0.25em;
+    text-transform: lowercase;
+    color: var(--ink-700);
+    font-size: 0.9rem;
+}
+.copy {
+    font-size: 0.8rem;
+    color: rgba(91, 66, 50, 0.7);
+    letter-spacing: 0.08em;
+    margin-top: 2rem;
+}
+
+/* ---------- Floating WhatsApp ---------- */
+.whatsapp-float {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 100;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 12px 30px -8px rgba(37, 211, 102, 0.55);
+    transition: transform .35s var(--ease-out);
+}
+.whatsapp-float:hover { transform: scale(1.08); color: white; }
+.whatsapp-float svg { width: 28px; height: 28px; }
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity .9s var(--ease-out),
+        transform .9s var(--ease-out);
+    transition-delay: 0ms;
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero reveals use JS-provided data-delay; fall back to small cascade */
+.hero .reveal { transition-duration: 1.1s; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+    body { font-size: 17px; }
+
+    .site-nav nav { gap: 0.7rem; font-size: 0.82rem; }
+    .site-nav nav a[href="#alianzas"] { display: none; }
+
+    .hero { min-height: 88vh; }
+    .hero-sprig-left  { top: auto; bottom: 62%; left: -55px; opacity: 0.35; }
+    .hero-sprig-right { top: auto; bottom: -20px; right: -60px; opacity: 0.35; }
+
+    .logo-type .subtitle { letter-spacing: 0.35em; }
+
+    .hero-logo img { width: min(78vw, 360px); }
+
+    /* Catálogo: 2 columnas compactas en móvil para reducir scroll */
+    .section.catalogo { padding-left: 1rem; padding-right: 1rem; }
+    .grid.products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+    }
+    .product-media { aspect-ratio: 4 / 5; }
+    .product-body {
+        padding: 0.9rem 0.8rem 1.1rem;
+        gap: 0.5rem;
+    }
+    .product-body h3 { font-size: 1.1rem; line-height: 1.2; }
+    .product-body p { font-size: 0.85rem; line-height: 1.45; }
+    .btn-whatsapp {
+        font-size: 0.72rem;
+        padding: 0.55rem 0.9rem;
+        letter-spacing: 0.1em;
+    }
+    .product-media-empty .bigsprig { width: 60%; height: 60%; }
+
+    .footer-grid { text-align: center; }
+}
+
+/* Pantallas muy chicas: que el texto no se aplaste */
+@media (max-width: 360px) {
+    .product-body { padding: 0.75rem 0.65rem 1rem; }
+    .product-body h3 { font-size: 1rem; }
+    .product-body p { font-size: 0.8rem; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.2s !important;
+    }
+    .petals { display: none; }
+}

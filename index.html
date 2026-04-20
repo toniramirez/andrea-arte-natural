@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7efe4" />
+    <title>Andrea — Arte Natural · Ramos y piezas florales artesanales</title>
+    <meta name="description" content="Andrea — Arte Natural. Piezas florales únicas y delicadas, hechas a mano con flores secas, para bodas, eventos y regalos." />
+
+    <link rel="icon" type="image/png" href="public/logo/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Parisienne&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <!-- ornamental SVG motifs, reused by <use> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <!-- sprig of dried flowers / gypsophila -->
+            <symbol id="sprig" viewBox="0 0 120 160">
+                <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+                    <path d="M60 158 C 60 120, 55 95, 48 70" />
+                    <path d="M55 118 C 40 108, 30 98, 22 86" />
+                    <path d="M62 96 C 78 88, 88 78, 95 64" />
+                    <path d="M50 78 C 38 68, 32 58, 28 46" />
+                    <path d="M60 60 C 72 48, 78 38, 82 26" />
+                </g>
+                <g fill="currentColor">
+                    <circle cx="48" cy="70" r="2.4" /><circle cx="22" cy="86" r="1.8" />
+                    <circle cx="95" cy="64" r="1.8" /><circle cx="28" cy="46" r="1.6" />
+                    <circle cx="82" cy="26" r="1.8" /><circle cx="56" cy="52" r="1.4" />
+                    <circle cx="40" cy="58" r="1.4" /><circle cx="70" cy="40" r="1.4" />
+                    <circle cx="34" cy="74" r="1.4" /><circle cx="88" cy="48" r="1.4" />
+                    <circle cx="62" cy="32" r="1.4" /><circle cx="50" cy="128" r="1.6" />
+                </g>
+            </symbol>
+
+            <!-- little straw-flower (siempreviva) silhouette -->
+            <symbol id="petal" viewBox="0 0 40 40">
+                <g fill="currentColor">
+                    <ellipse cx="20" cy="10" rx="3.5" ry="7" />
+                    <ellipse cx="20" cy="30" rx="3.5" ry="7" />
+                    <ellipse cx="10" cy="20" rx="7" ry="3.5" />
+                    <ellipse cx="30" cy="20" rx="7" ry="3.5" />
+                    <g transform="rotate(45 20 20)">
+                        <ellipse cx="20" cy="10" rx="3" ry="6" />
+                        <ellipse cx="20" cy="30" rx="3" ry="6" />
+                        <ellipse cx="10" cy="20" rx="6" ry="3" />
+                        <ellipse cx="30" cy="20" rx="6" ry="3" />
+                    </g>
+                    <circle cx="20" cy="20" r="2.2" fill="#6b3a1f" />
+                </g>
+            </symbol>
+
+            <!-- simple leaf -->
+            <symbol id="leaf" viewBox="0 0 40 60">
+                <path d="M20 2 C 6 18, 6 42, 20 58 C 34 42, 34 18, 20 2 Z" fill="currentColor" opacity="0.85" />
+                <path d="M20 4 L20 56" stroke="#fff6ea" stroke-width="0.8" opacity="0.6" fill="none" />
+            </symbol>
+
+            <!-- section divider -->
+            <symbol id="divider" viewBox="0 0 300 40">
+                <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+                    <line x1="10" y1="20" x2="120" y2="20" />
+                    <line x1="180" y1="20" x2="290" y2="20" />
+                </g>
+                <g fill="currentColor">
+                    <circle cx="150" cy="20" r="2.6" />
+                    <circle cx="138" cy="14" r="1.2" />
+                    <circle cx="162" cy="14" r="1.2" />
+                    <circle cx="138" cy="26" r="1.2" />
+                    <circle cx="162" cy="26" r="1.2" />
+                    <circle cx="128" cy="20" r="1" />
+                    <circle cx="172" cy="20" r="1" />
+                </g>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ========== HERO ========== -->
+    <section id="inicio" class="hero">
+        <div class="petals" aria-hidden="true"></div>
+
+        <svg class="hero-sprig hero-sprig-left" aria-hidden="true"><use href="#sprig" /></svg>
+        <svg class="hero-sprig hero-sprig-right" aria-hidden="true"><use href="#sprig" /></svg>
+
+        <div class="hero-inner">
+            <p class="eyebrow reveal" data-delay="0">· piezas florales artesanales ·</p>
+
+            <h1 class="hero-logo reveal" data-delay="120">
+                <img src="public/logo/logo.png" alt="Andrea Arte Natural" />
+            </h1>
+
+            <svg class="divider reveal" data-delay="220" aria-hidden="true"><use href="#divider" /></svg>
+
+            <p class="hero-tagline reveal" data-delay="320">
+                Creamos piezas únicas y delicadas<br />
+                para acompañar momentos especiales.
+            </p>
+
+            <div class="hero-cta reveal" data-delay="440">
+                <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
+                <a href="#contacto" class="btn btn-ghost">Hablar con Andrea</a>
+            </div>
+        </div>
+
+        <div class="hero-scroll reveal" data-delay="640" aria-hidden="true">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- ========== CATÁLOGO ========== -->
+    <section id="catalogo" class="section catalogo">
+        <header class="section-head">
+            <p class="eyebrow">· catálogo ·</p>
+            <h2>Nuestras piezas</h2>
+            <svg class="divider" aria-hidden="true"><use href="#divider" /></svg>
+            <p class="section-lead">
+                Cada ramo es armado a mano con flores secas y naturales,
+                seleccionadas una por una. Ninguna pieza es idéntica a otra.
+            </p>
+        </header>
+
+        <div class="grid products">
+            <article class="product reveal" data-product="Ramo Nupcial">
+                <div class="product-media">
+                    <img src="public/ramos/ramo-nupcial.jpeg" alt="Ramo Nupcial con flores secas en tonos borgoña, crema y eucalipto" loading="lazy" />
+                </div>
+                <div class="product-body">
+                    <h3>Ramo Nupcial</h3>
+                    <p>Pieza generosa en tonos borgoña, crema y eucalipto. Pensado para acompañar a la novia durante toda la celebración y guardarse para siempre.</p>
+                    <button class="btn btn-whatsapp" data-whatsapp>Consultar por WhatsApp</button>
+                </div>
+            </article>
+
+            <article class="product reveal" data-product="Ramo Silvestre">
+                <div class="product-media">
+                    <img src="public/ramos/ramo-silvestre.jpeg" alt="Ramo Silvestre en tonos lavanda, crema y dorados suaves" loading="lazy" />
+                </div>
+                <div class="product-body">
+                    <h3>Ramo Silvestre</h3>
+                    <p>Un gesto liviano, aireado, con lavanda, statice y siemprevivas. Ideal para novias boho o como regalo cargado de significado.</p>
+                    <button class="btn btn-whatsapp" data-whatsapp>Consultar por WhatsApp</button>
+                </div>
+            </article>
+
+            <article class="product reveal" data-product="Ramo Otoñal">
+                <div class="product-media">
+                    <img src="public/ramos/ramo-otonal.jpeg" alt="Ramo Otoñal con siemprevivas rosas, fucsia y hortensias secas" loading="lazy" />
+                </div>
+                <div class="product-body">
+                    <h3>Ramo Otoñal</h3>
+                    <p>Paleta cálida con rosas antiguas, fucsias y hortensias secas. Un ramo abrazador, lleno de texturas y vida quieta.</p>
+                    <button class="btn btn-whatsapp" data-whatsapp>Consultar por WhatsApp</button>
+                </div>
+            </article>
+
+            <article class="product reveal" data-product="Tocado Borgoña">
+                <div class="product-media">
+                    <img src="public/ramos/tocado-borgona.jpeg" alt="Tocado y peineta floral en tonos borgoña y rosa" loading="lazy" />
+                </div>
+                <div class="product-body">
+                    <h3>Tocado Borgoña</h3>
+                    <p>Corona y peineta a juego, tejidas con siemprevivas y paniculata. Para novias, quinceañeras y sesiones de fotos.</p>
+                    <button class="btn btn-whatsapp" data-whatsapp>Consultar por WhatsApp</button>
+                </div>
+            </article>
+
+            <article class="product reveal" data-product="Centro de Mesa Silvestre">
+                <div class="product-media">
+                    <img src="public/ramos/centro-silvestre.jpeg" alt="Centro de mesa silvestre con hortensias secas y eucalipto" loading="lazy" />
+                </div>
+                <div class="product-body">
+                    <h3>Centro Silvestre</h3>
+                    <p>Centro de mesa en maceta cerámica, con hortensias verdes, eucalipto y toques fucsia. Dura en casa por años.</p>
+                    <button class="btn btn-whatsapp" data-whatsapp>Consultar por WhatsApp</button>
+                </div>
+            </article>
+
+            <article class="product product-custom reveal" data-product="Pieza a medida">
+                <div class="product-media product-media-empty" aria-hidden="true">
+                    <svg class="bigsprig"><use href="#sprig" /></svg>
+                </div>
+                <div class="product-body">
+                    <h3>Pieza a medida</h3>
+                    <p>¿Tenés una paleta, un vestido o un rincón de tu casa en mente? Diseñamos piezas únicas, conversadas con vos, para el momento exacto que imaginás.</p>
+                    <button class="btn btn-whatsapp" data-whatsapp>Encargar a medida</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="section servicios">
+        <header class="section-head">
+            <p class="eyebrow">· servicios ·</p>
+            <h2>Lo que hacemos</h2>
+            <svg class="divider" aria-hidden="true"><use href="#divider" /></svg>
+        </header>
+
+        <ul class="services-list">
+            <li class="reveal">
+                <svg class="svc-icon" aria-hidden="true"><use href="#sprig" /></svg>
+                <h3>Ramos de novia</h3>
+                <p>Piezas principales para ceremonia y sesión, armadas en torno a tu paleta.</p>
+            </li>
+            <li class="reveal">
+                <svg class="svc-icon" aria-hidden="true"><use href="#petal" /></svg>
+                <h3>Tocados</h3>
+                <p>Coronas, peinetas y prendedores florales para novias, damas y quinceañeras.</p>
+            </li>
+            <li class="reveal">
+                <svg class="svc-icon" aria-hidden="true"><use href="#leaf" /></svg>
+                <h3>Centros de mesa</h3>
+                <p>Arreglos en maceta o soporte, coordinados en serie para la mesa larga o mesas redondas.</p>
+            </li>
+            <li class="reveal">
+                <svg class="svc-icon" aria-hidden="true"><use href="#sprig" /></svg>
+                <h3>Decoración para eventos</h3>
+                <p>Arcos, backdrops, señalética y pequeños detalles florales para todo el evento.</p>
+            </li>
+            <li class="reveal">
+                <svg class="svc-icon" aria-hidden="true"><use href="#petal" /></svg>
+                <h3>Regalos</h3>
+                <p>Ramos pequeños listos para enviar, con tarjeta escrita a mano.</p>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ========== ALIANZAS ========== -->
+    <section id="alianzas" class="section alianzas">
+        <div class="alianzas-card reveal">
+            <svg class="corner corner-tl" aria-hidden="true"><use href="#sprig" /></svg>
+            <svg class="corner corner-br" aria-hidden="true"><use href="#sprig" /></svg>
+
+            <p class="eyebrow">· alianzas ·</p>
+            <h2>Trabajemos juntos</h2>
+            <p class="alianzas-text">
+                Si trabajás con novias o eventos, podés sumar nuestras piezas florales
+                a tus propuestas. Armamos convenios con wedding planners, fotógrafas,
+                estilistas, espacios y salones.
+            </p>
+            <a href="https://wa.me/5493584406223?text=Hola%20Andrea%2C%20me%20interesa%20armar%20una%20alianza%20para%20eventos."
+               class="btn btn-primary"
+               target="_blank" rel="noopener">
+                Proponer alianza
+            </a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="contacto" class="site-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <img src="public/logo/logo.png" alt="Andrea Arte Natural" />
+                <p>Piezas florales únicas,<br />hechas a mano con amor.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>
+                    <a href="https://wa.me/5493584406223?text=Hola%20Andrea%2C%20me%20gustar%C3%ADa%20hacerte%20una%20consulta."
+                       target="_blank" rel="noopener">WhatsApp · 3584-406223</a>
+                </p>
+                <p><a href="mailto:andreaferretti.arte@gmail.com">andreaferretti.arte@gmail.com</a></p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Secciones</h4>
+                <p><a href="#catalogo">Catálogo</a></p>
+                <p><a href="#servicios">Servicios</a></p>
+                <p><a href="#alianzas">Alianzas</a></p>
+            </div>
+        </div>
+
+        <svg class="divider" aria-hidden="true"><use href="#divider" /></svg>
+
+        <p class="signature">
+            <span class="script">Andrea Ferretti</span>
+            <span class="sig-sub">arte natural · hecho a mano</span>
+        </p>
+
+        <p class="copy">© <span id="year"></span> Andrea — Arte Natural. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- floating WhatsApp -->
+    <a href="https://wa.me/5493584406223?text=Hola%20Andrea%2C%20me%20gustar%C3%ADa%20hacerte%20una%20consulta."
+       class="whatsapp-float"
+       target="_blank" rel="noopener"
+       aria-label="Escribir por WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path fill="currentColor" d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.4 2 7.7L.1 31.8l8.3-2.2c2.2 1.2 4.8 1.9 7.6 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.4c-2.5 0-4.8-.7-6.8-1.9l-.5-.3-4.9 1.3 1.3-4.8-.3-.5A12.7 12.7 0 0 1 3.2 16c0-7.1 5.7-12.8 12.8-12.8S28.8 8.9 28.8 16 23.1 28.8 16 28.8zm7-9.5c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2s-1 1.3-1.2 1.5c-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3.1-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.7-.9-.7h-.7c-.2 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1 0 1.8 1.3 3.6 1.5 3.8.2.3 2.6 3.9 6.2 5.5.9.4 1.5.6 2 .8.9.3 1.6.2 2.2.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z" />
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
